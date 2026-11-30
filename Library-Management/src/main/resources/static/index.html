@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en" ng-app="libraryApp">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Library Management System</title>
+
+    <link rel="stylesheet" href="style.css" />
+
+    <!-- AG Grid CSS -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/ag-grid-community@31.3.4/styles/ag-grid.css"
+    />
+
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/ag-grid-community@31.3.4/styles/ag-theme-quartz.css"
+    />
+
+    <!-- AngularJS 1.8.2 -->
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular-route.min.js"></script>
+
+    <!-- AG Grid -->
+    <script src="https://cdn.jsdelivr.net/npm/ag-grid-community@31.3.4/dist/ag-grid-community.min.js"></script>
+  </head>
+
+  <body>
+    <div ng-view></div>
+
+    <!-- Registration -->
+    <script type="text/ng-template" id="register.html">
+      <div class="auth-container">
+          <div class="auth-card">
+              <h1>Library Management</h1>
+              <p>Student Registration</p>
+
+              <form ng-submit="register()">
+                  <input type="text" ng-model="student.s_Name"
+                         placeholder="Full Name" required>
+
+                  <input type="email" ng-model="student.s_Email"
+                         placeholder="Email Address" required>
+
+                  <input type="number" ng-model="student.s_Age"
+                         placeholder="Age" required>
+
+                  <input type="number" ng-model="student.s_MobileNo"
+                         placeholder="Mobile Number" required>
+
+                  <button type="submit" class="primary-btn"
+                          ng-disabled="loading">
+                      {{loading ? 'Registering...' : 'Register'}}
+                  </button>
+              </form>
+
+              <p class="message">{{message}}</p>
+          </div>
+      </div>
+    </script>
+
+    <!-- Dashboard -->
+    <script type="text/ng-template" id="dashboard.html">
+      <div class="page-container">
+          <h1>Library Dashboard</h1>
+
+          <p>Welcome, {{studentName}}</p>
+          <p>Student ID: {{studentId}}</p>
+
+          <div class="dashboard-cards">
+
+              <button class="dashboard-card" ng-click="goToBooks()">
+                  <h2>Get Books</h2>
+                  <p>View all library books</p>
+              </button>
+
+              <button class="dashboard-card" ng-click="goToMyBooks()">
+                  <h2>My Books</h2>
+                  <p>View your issued books</p>
+              </button>
+
+              <button class="dashboard-card" ng-click="goToAdmin()">
+                  <h2>Admin</h2>
+                  <p>Manage library records</p>
+              </button>
+
+          </div>
+      </div>
+    </script>
+
+    <!-- Books and My Books -->
+    <script type="text/ng-template" id="books.html">
+      <div class="page-container">
+
+          <div class="top-bar">
+              <h1>{{pageTitle}}</h1>
+              <button class="secondary-btn" ng-click="dashboard()">
+                  Dashboard
+              </button>
+          </div>
+
+          <p class="message">{{message}}</p>
+
+          <div id="booksGrid"
+               class="ag-theme-quartz grid-container">
+          </div>
+
+      </div>
+    </script>
+
+    <!-- Admin -->
+    <script type="text/ng-template" id="admin.html">
+      <div class="page-container">
+
+          <div class="top-bar">
+              <h1>Admin Dashboard</h1>
+              <button class="secondary-btn" ng-click="dashboard()">
+                  Dashboard
+              </button>
+          </div>
+
+          <div class="admin-actions">
+              <button class="primary-btn" ng-click="showAddForm = !showAddForm">
+                  Add Book
+              </button>
+
+              <button class="secondary-btn" ng-click="loadBooks()">
+                  Get All Books
+              </button>
+
+              <button class="secondary-btn" ng-click="loadStudents()">
+                  Get All Students
+              </button>
+          </div>
+
+          <!-- Add Book Form -->
+          <div class="form-card" ng-if="showAddForm">
+              <h2>Add New Book</h2>
+
+              <form ng-submit="addBook()">
+
+                  <input type="text"
+                         ng-model="newBook.b_Name"
+                         placeholder="Book Name" required>
+
+                  <input type="text"
+                         ng-model="newBook.b_Author"
+                         placeholder="Author" required>
+
+                  <input type="text"
+                         ng-model="newBook.b_Isbn"
+                         placeholder="ISBN" required>
+
+                  <input type="number"
+                         ng-model="newBook.b_Price"
+                         placeholder="Price" required>
+
+                  <input type="number"
+                         ng-model="newBook.b_Copies"
+                         placeholder="Total Copies" required>
+
+                  <button class="primary-btn" type="submit">
+                      Save Book
+                  </button>
+
+              </form>
+          </div>
+
+          <p class="message">{{message}}</p>
+
+          <div id="adminGrid"
+               class="ag-theme-quartz grid-container">
+          </div>
+
+      </div>
+    </script>
+
+    <!-- Application -->
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css" />
+
+    <!-- AngularJS -->
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+
+    <!-- AG Grid -->
+    <script src="https://cdn.jsdelivr.net/npm/ag-grid-community@31.3.4/dist/ag-grid-community.min.js"></script>
+
+    <!-- Application -->
+    <script src="js/app.js"></script>
+    <script src="js/apiService.js"></script>
+
+    <!-- Controllers -->
+    <script src="js/controller/studentController.js"></script>
+    <script src="js/controller/dashboardController.js"></script>
+    <script src="js/controller/bookController.js"></script>
+    <script src="js/controller/adminController.js"></script>
+  </body>
+</html>
